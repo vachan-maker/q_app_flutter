@@ -4,7 +4,16 @@ import 'package:quiz_app/start_screen.dart';
 void main() {
   runApp(
     MaterialApp(
-      home: Scaffold(backgroundColor: Colors.purple, body: StartScreen()),
+      home: Scaffold(
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Colors.deepPurple, Colors.deepPurpleAccent],
+            ),
+          ),
+          child: StartScreen(),
+        ),
+      ),
     ),
   );
 }
