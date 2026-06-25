@@ -10,11 +10,17 @@ class StartScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset('/images/quiz-logo.png', width: 200),
+          SizedBox(height: 35),
           const Text(
             'Learn Flutter the Fun way',
             style: TextStyle(color: Colors.white),
           ),
-          const ElevatedButton(onPressed: null, child: Text('Start Quiz')),
+          const SizedBox(height: 30),
+          OutlinedButton(
+            style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
+            onPressed: null,
+            child: Text('Start Quiz'),
+          ),
         ],
       ),
     );
