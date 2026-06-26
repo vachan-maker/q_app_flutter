@@ -16,10 +16,11 @@ class StartScreen extends StatelessWidget {
             style: TextStyle(color: Colors.white),
           ),
           const SizedBox(height: 30),
-          OutlinedButton(
+          OutlinedButton.icon(
             style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
             onPressed: null,
-            child: Text('Start Quiz'),
+            icon: Icon(Icons.arrow_right_alt),
+            label: Text('Start Quiz'),
           ),
         ],
       ),
