@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:quiz_app/questions_screen.dart';
 import 'start_screen.dart';
 
-Widget activeScreen = StartScreen();
-
 class Quiz extends StatefulWidget {
   const Quiz({super.key});
 
@@ -12,6 +10,14 @@ class Quiz extends StatefulWidget {
 }
 
 class _QuizState extends State<Quiz> {
+  Widget? activeScreen; //the variable can be null so we use question mark
+  @override
+  void initState() {
+    //this runs only when the state is being created. It runs once.
+    activeScreen = StartScreen(switchScreen);
+    super.initState();
+  }
+
   void switchScreen() {
     setState(() {
       activeScreen = const QuestionsWidget();
