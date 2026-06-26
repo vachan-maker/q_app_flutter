@@ -6,15 +6,21 @@ class AnswerButton extends StatelessWidget {
   final void Function() onTap;
   @override
   Widget build(BuildContext build) {
-    return ElevatedButton(
-      onPressed: onTap,
-      style: ElevatedButton.styleFrom(
-        padding: EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-        backgroundColor: Colors.purple,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(),
-      ),
-      child: Text(text),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ElevatedButton(
+          onPressed: onTap,
+          style: ElevatedButton.styleFrom(
+            padding: EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+            backgroundColor: Colors.purple,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(),
+          ),
+          child: Text(text),
+        ),
+        SizedBox(height: 10),
+      ],
     );
   }
 }
