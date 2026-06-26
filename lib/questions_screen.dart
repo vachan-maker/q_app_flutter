@@ -28,7 +28,7 @@ class _QuestionsWidgetState extends State<QuestionsWidget> {
             ),
             SizedBox(height: 20),
             //learn why we have to use the spread operator over here
-            ...currentQuestion.answers.map(
+            ...currentQuestion.getShuffledList().map(
               (answer) => AnswerButton(answer, () {}),
             ),
           ],
