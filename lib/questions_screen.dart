@@ -10,9 +10,17 @@ class QuestionsWidget extends StatefulWidget {
 }
 
 class _QuestionsWidgetState extends State<QuestionsWidget> {
-  var currentQuestion = questions[0];
+  var currentQuestionIndex = 0;
+
+  void answerQuestion() {
+    setState(() {
+      currentQuestionIndex += 1;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final currentQuestion = questions[currentQuestionIndex];
     return SizedBox(
       width: double.infinity,
       child: Container(
@@ -22,14 +30,14 @@ class _QuestionsWidgetState extends State<QuestionsWidget> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              questions[0].text,
+              currentQuestion.text,
               style: TextStyle(color: Colors.white),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 20),
             //learn why we have to use the spread operator over here
             ...currentQuestion.getShuffledList().map(
-              (answer) => AnswerButton(answer, () {}),
+              (answer) => AnswerButton(answer, answerQuestion),
             ),
           ],
         ),
