@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_app/questions_screen.dart';
 import 'start_screen.dart';
 
 Widget activeScreen = StartScreen();
@@ -13,7 +14,7 @@ class Quiz extends StatefulWidget {
 class _QuizState extends State<Quiz> {
   void switchScreen() {
     setState(() {
-      activeScreen = Quiz();
+      activeScreen = const QuestionsWidget();
     });
   }
 
