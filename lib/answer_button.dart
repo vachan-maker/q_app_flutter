@@ -17,7 +17,7 @@ class AnswerButton extends StatelessWidget {
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(),
           ),
-          child: Text(text),
+          child: Text(text, textAlign: TextAlign.center),
         ),
         SizedBox(height: 10),
       ],

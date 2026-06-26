@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quiz_app/answer_button.dart';
 import 'package:quiz_app/data/questions.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class QuestionsWidget extends StatefulWidget {
   const QuestionsWidget({super.key});
@@ -31,7 +32,11 @@ class _QuestionsWidgetState extends State<QuestionsWidget> {
           children: [
             Text(
               currentQuestion.text,
-              style: TextStyle(color: Colors.white),
+              style: GoogleFonts.lato(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 28,
+              ),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 20),
