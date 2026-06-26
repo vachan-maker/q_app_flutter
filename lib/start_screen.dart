@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 class StartScreen extends StatelessWidget {
-  const StartScreen(void Function() startQuiz, {super.key});
+  const StartScreen(this.startQuiz, {super.key});
+
+  //basically we are saying  that the function accepts no argumenets and is named startQuiz. this keyword sets the value for this.startQuiz
+  final void Function() startQuiz;
 
   @override
   Widget build(BuildContext context) {
