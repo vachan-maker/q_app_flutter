@@ -15,17 +15,24 @@ class _QuestionsWidgetState extends State<QuestionsWidget> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(questions[0].text, style: TextStyle(color: Colors.white)),
-          SizedBox(height: 20),
-          //learn why we have to use the spread operator over here
-          ...currentQuestion.answers.map(
-            (answer) => AnswerButton(answer, () {}),
-          ),
-        ],
+      child: Container(
+        margin: EdgeInsets.all(40.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              questions[0].text,
+              style: TextStyle(color: Colors.white),
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 20),
+            //learn why we have to use the spread operator over here
+            ...currentQuestion.answers.map(
+              (answer) => AnswerButton(answer, () {}),
+            ),
+          ],
+        ),
       ),
     );
   }
