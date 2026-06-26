@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'start_screen.dart';
 
+Widget activeScreen = StartScreen();
+
 class Quiz extends StatefulWidget {
   const Quiz({super.key});
 
@@ -9,6 +11,12 @@ class Quiz extends StatefulWidget {
 }
 
 class _QuizState extends State<Quiz> {
+  void switchScreen() {
+    setState(() {
+      activeScreen = Quiz();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -19,7 +27,7 @@ class _QuizState extends State<Quiz> {
               colors: [Colors.deepPurple, Colors.deepPurpleAccent],
             ),
           ),
-          child: StartScreen(),
+          child: activeScreen,
         ),
       ),
     );
